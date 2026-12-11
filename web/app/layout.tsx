@@ -17,7 +17,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "PageSpeaks — Hear Any Text in Multiple Voices",
   description:
-    "PageSpeaks brings text to life with AI voice clones of multiple speakers. Fine-tuned on thousands of hours of real audio.",
+    "PageSpeaks brings text to life with AI voice clones of multiple speakers. Fine-tuned on about 24 hours of real audio.",
   metadataBase: new URL("https://pagespeaks.vercel.app"),
   alternates: {
     canonical: "https://pagespeaks.vercel.app",
