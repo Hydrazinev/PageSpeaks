@@ -32,6 +32,8 @@ SPEAKERS = {
         "repo": "Hydrazinenv/rogan-tts-model",
         "model_file": "model_infer.pt",  # EMA-only, 1.35GB (stripped in rogan_train.ipynb)
         "ref_audio": "ref_rogan.wav",
+        "nfe_step": 48,  # 64 scored best locally (0.959 vs 0.953 ASR confidence); 48 keeps T4 latency down
+        "cfg_strength": 2.5,
         "ref_text": "You have the least charitable position on everyone who is opposite of you or in conflict with you. And there is no redemption.",
     },
 }
@@ -139,6 +141,7 @@ class OshoTTS:
                 gen_text=req.text,
                 speed=req.speed,
                 nfe_step=cfg.get("nfe_step", 32),
+                cfg_strength=cfg.get("cfg_strength", 2.0),
             )
             if isinstance(wav, torch.Tensor):
                 wav = wav.cpu().numpy()

@@ -11,7 +11,7 @@ const TTS_URL = process.env.NEXT_PUBLIC_TTS_URL ?? "http://localhost:8000";
 type Voice = "osho" | "morgan" | "rogan";
 type Status = "idle" | "loading" | "playing" | "paused" | "done" | "error";
 
-const SPEED_DEFAULTS: Record<Voice, number> = { osho: 1.0, morgan: 0.9, rogan: 1.0 };
+const SPEED_DEFAULTS: Record<Voice, number> = { osho: 1.0, morgan: 0.8, rogan: 1.15 };
 
 const VOICE_OPTIONS: { id: Voice | "rogan"; label: string; soon?: boolean }[] =
   [
@@ -367,6 +367,9 @@ export default function Home() {
   const [quote, setQuote] = useState(VOICES.osho.quotes[0]);
 
   const speedRef = useRef(SPEED_DEFAULTS.osho);
+  // Speed the current session was generated at. The backend bakes pace into the audio,
+  // so playback only applies the change since then (otherwise pace is applied twice).
+  const synthSpeedRef = useRef(SPEED_DEFAULTS.osho);
   const stopFlag = useRef(false);
   const pauseFlag = useRef(false);
   const currentAudio = useRef<HTMLAudioElement | null>(null);
@@ -421,7 +424,7 @@ export default function Home() {
   function handleSpeedChange(val: number) {
     setSpeed(val);
     speedRef.current = val;
-    if (currentAudio.current) currentAudio.current.playbackRate = val;
+    if (currentAudio.current) currentAudio.current.playbackRate = val / synthSpeedRef.current;
   }
 
   function synthesizeChunk(
@@ -429,7 +432,7 @@ export default function Home() {
     speaker: Voice,
     signal: AbortSignal,
   ): Promise<Blob> {
-    const key = `${chunk}|${speedRef.current}|${speaker}`;
+    const key = `${chunk}|${synthSpeedRef.current}|${speaker}`;
     const cached = audioCache.current.get(key);
     const p = cached
       ? Promise.resolve(cached)
@@ -438,7 +441,7 @@ export default function Home() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             text: chunk,
-            speed: speedRef.current,
+            speed: synthSpeedRef.current,
             speaker,
           }),
           signal,
@@ -456,7 +459,7 @@ export default function Home() {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
-      audio.playbackRate = speedRef.current;
+      audio.playbackRate = speedRef.current / synthSpeedRef.current;
       currentAudio.current = audio;
       audio.onloadedmetadata = () => setDuration(audio.duration);
       audio.ontimeupdate = () => setCurrentTime(audio.currentTime);
@@ -482,6 +485,7 @@ export default function Home() {
     const controller = new AbortController();
     abortController.current = controller;
     const speaker = voice;
+    synthSpeedRef.current = speedRef.current;
 
     setTotalChunks(chunks.length);
     setProgress(0);
