@@ -17,13 +17,13 @@ from pydantic import BaseModel
 SPEAKERS = {
     "osho": {
         "repo": "Hydrazinenv/osho-tts-model",
-        "model_file": "model_last.pt",
+        "model_file": "model_infer.pt",  # EMA-only, 1.35GB (see strip_checkpoint.py)
         "ref_audio": "ref_01.wav",
         "ref_text": "It is the mind that has been trained into Aristotelian logic.",
     },
     "morgan": {
         "repo": "Hydrazinenv/morgan-tts-model",
-        "model_file": "model_last.pt",
+        "model_file": "model_infer.pt",  # EMA-only, 1.35GB (see strip_checkpoint.py)
         "ref_audio": "ref_morgan_short.wav",
         "ref_text": "How did the universe begin? We've all heard of the Big Bang, but how do we really know that's the way it was? I mean, after all, nobody was around to see it happen.",
         "nfe_step": 48,
