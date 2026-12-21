@@ -28,6 +28,12 @@ SPEAKERS = {
         "ref_text": "How did the universe begin? We've all heard of the Big Bang, but how do we really know that's the way it was? I mean, after all, nobody was around to see it happen.",
         "nfe_step": 48,
     },
+    "rogan": {
+        "repo": "Hydrazinenv/rogan-tts-model",
+        "model_file": "model_infer.pt",  # EMA-only, 1.35GB (stripped in rogan_train.ipynb)
+        "ref_audio": "ref_rogan.wav",
+        "ref_text": "You have the least charitable position on everyone who is opposite of you or in conflict with you. And there is no redemption.",
+    },
 }
 
 image = (

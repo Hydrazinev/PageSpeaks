@@ -1,52 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f4efe6;
-  --foreground: #1a1714;
-  --accent: #8b5e3c;
-  --muted: #9a8f83;
-  --border: #d9d0c4;
-  --card-bg: #ede8df;
-  --nav-bg: rgba(244, 239, 230, 0.88);
-  --ghost-hover: rgba(26, 23, 20, 0.05);
-  --focus-ring: rgba(139, 94, 60, 0.13);
-  --card-shadow: rgba(26, 23, 20, 0.09);
-  --grain-opacity: 0.028;
-  --grain-blend: multiply;
-
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-}
-
-/* ── Voice themes ──────────────────────────────────────────────────────── */
+/* ── Soft minimal ─────────────────────────────────────────────────────────
+   Stone ground, paper surfaces, one deep olive for action.
+   Instrument Serif for display, Hanken Grotesk for everything else. */
+:root,
 [data-voice="osho"] {
-  --background: #f4efe6;
-  --foreground: #1a1714;
-  --accent: #8b5e3c;
-  --muted: #9a8f83;
-  --border: #d9d0c4;
-  --card-bg: #ede8df;
-  --nav-bg: rgba(244, 239, 230, 0.88);
-  --ghost-hover: rgba(26, 23, 20, 0.05);
-  --focus-ring: rgba(139, 94, 60, 0.13);
-  --card-shadow: rgba(26, 23, 20, 0.09);
-  --grain-opacity: 0.028;
-  --grain-blend: multiply;
+  /* Osho — maroon and white, the colours of his sannyasins after 1988 */
+  --stone: #f5f1ee;
+  --paper: #fbf9f7;
+  --sand: #e3d3cd;
+  --accent: #6e1e2a;
+  --accent-hover: #5a1822;
+  --on-accent: #fbf9f7;
+  --ink: #2a1a1b;
+  --muted: #6b5555;
+  --faint: #9c8a88;
+  --line: #e5dad6;
+  --error: #9b2f22;
+  --photo-pos: 22% 40%;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 [data-voice="morgan"] {
-  --background: #0d0f14;
-  --foreground: #f0ede8;
-  --accent: #c9a84c;
-  --muted: #7a8090;
-  --border: #2a2d38;
-  --card-bg: #1a1d26;
-  --nav-bg: rgba(13, 15, 20, 0.92);
-  --ghost-hover: rgba(240, 237, 232, 0.08);
-  --focus-ring: rgba(201, 168, 76, 0.2);
-  --card-shadow: rgba(0, 0, 0, 0.4);
-  --grain-opacity: 0.045;
-  --grain-blend: screen;
+  /* Morgan Freeman — deep-space navy and warm gold, after Through the Wormhole */
+  --stone: #0d1220;
+  --paper: #151c2e;
+  --sand: #2a3550;
+  --accent: #c9a24a;
+  --accent-hover: #d9b45e;
+  --on-accent: #0d1220;
+  --ink: #efe8da;
+  --muted: #a4acbf;
+  --faint: #6f7890;
+  --line: #263049;
+  --error: #ff8a7a;
+  --photo-pos: 50% 30%;
+}
+
+[data-voice="rogan"] {
+  /* Joe Rogan — the dark studio and its red set */
+  --stone: #141111;
+  --paper: #1e1a19;
+  --sand: #3a2a27;
+  --accent: #c4352b;
+  --accent-hover: #d84638;
+  --on-accent: #fff6f2;
+  --ink: #f2ebe5;
+  --muted: #b3a7a0;
+  --faint: #7d716b;
+  --line: #2e2725;
+  --error: #ff8a7a;
+  --photo-pos: 50% 30%;
 }
 
 html {
@@ -54,268 +59,95 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   transition:
-    background 400ms var(--ease-out),
-    color 400ms var(--ease-out);
+    background-color 600ms var(--ease),
+    color 600ms var(--ease);
 }
 
-/* ── Film grain / paper texture overlay ───────────────────────────────────
-   SVG feTurbulence gives physical texture without any images.
-   Osho = paper grain (multiply). Morgan = film grain (screen). */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: var(--grain-opacity);
-  mix-blend-mode: var(--grain-blend);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 220px 220px;
-  transition: opacity 400ms var(--ease-out);
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
 }
 
-/* ── Glassmorphism: Glass card effect ──────────────────────────────────── */
-.glass-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+::selection {
+  background: var(--sand);
 }
 
-[data-voice="morgan"] .glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* ── Button press feedback ─────────────────────────────────────────────── */
-.btn {
-  transition:
-    transform 160ms var(--ease-out),
-    opacity 160ms var(--ease-out),
-    backdrop-filter 160ms var(--ease-out);
-  -webkit-user-select: none;
-  user-select: none;
-}
-.btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-.btn:disabled {
-  cursor: not-allowed;
-}
-
-/* ── Hover states — only on real pointer devices ────────────────────────── */
-@media (hover: hover) and (pointer: fine) {
-  .btn-primary:not(:disabled):hover {
-    opacity: 0.86;
-  }
-  .btn-ghost:not(:disabled):hover {
-    background: var(--ghost-hover) !important;
-  }
-  .card-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 32px var(--card-shadow);
-  }
-}
-
-/* Card lift - Glassmorphism */
-.card-lift {
-  transition:
-    transform 200ms var(--ease-out),
-    box-shadow 200ms var(--ease-out),
-    backdrop-filter 200ms var(--ease-out);
-  background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-}
-
-[data-voice="morgan"] .card-lift {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-/* ── Textarea focus ring ─────────────────────────────────────────────────── */
-.textarea-field {
-  transition:
-    border-color 150ms var(--ease-out),
-    box-shadow 150ms var(--ease-out);
-}
-.textarea-field:focus {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-/* ── Fade-up animation ───────────────────────────────────────────────────── */
-.fade-up {
-  animation: fadeUp 220ms var(--ease-out) both;
-}
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ── Hero reveal — staggered entrance ───────────────────────────────────── */
-.hero-reveal {
-  animation: heroReveal 700ms var(--ease-out) both;
-}
-.hero-reveal-delay-1 {
-  animation-delay: 100ms;
-}
-.hero-reveal-delay-2 {
-  animation-delay: 220ms;
-}
-.hero-reveal-delay-3 {
-  animation-delay: 340ms;
-}
-
-@keyframes heroReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ── Nav sticky blur - Glassmorphism ──────────────────────────────────── */
-.nav-sticky {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(255, 255, 255, 0.15) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  transition:
-    background 400ms var(--ease-out),
-    border-color 400ms var(--ease-out),
-    backdrop-filter 400ms var(--ease-out);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
-}
-
-[data-voice="morgan"] .nav-sticky {
-  background: rgba(255, 255, 255, 0.03) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-}
-
-/* ── Progress bar ────────────────────────────────────────────────────────── */
-.progress-bar {
-  transition: width 0.45s linear;
-}
-
-/* ── Audio player fade-in ────────────────────────────────────────────────── */
-audio {
-  animation: fadeUp 250ms var(--ease-out) both;
-}
-
-/* ── Decorative section rule ─────────────────────────────────────────────── */
-.section-rule {
-  width: 2.5rem;
-  height: 2px;
-  background: var(--accent);
-  margin-bottom: 1.5rem;
-  opacity: 0.7;
-}
-
-/* ── Custom range slider ───────────────────────────────────────────────────── */
+/* Range sliders */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  width: 100%;
-  height: 4px;
+  height: 3px;
   border-radius: 2px;
-  background: var(--border);
-  outline: none;
+  background: var(--line);
   cursor: pointer;
 }
-
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  appearance: none;
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: var(--accent);
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  transition: transform 120ms var(--ease-out);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
-
-input[type="range"]::-webkit-slider-thumb:active {
-  transform: scale(1.2);
-}
-
 input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: var(--accent);
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  transition: transform 120ms var(--ease-out);
+  border: 2px solid var(--paper);
+}
+input[type="range"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-input[type="range"]::-moz-range-track {
-  background: transparent;
-  border: none;
+/* The one orchestrated moment: the voice's image settles in when it changes. */
+.media-in {
+  animation: mediaIn 700ms var(--ease) both;
+}
+@keyframes mediaIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* ── Custom scrollbar ──────────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 4px;
-  opacity: 0.6;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  opacity: 0.8;
-}
-
-/* ── Textarea placeholder ──────────────────────────────────────────────────── */
 textarea::placeholder {
-  color: var(--muted);
-  opacity: 0.7;
+  color: var(--faint);
 }
 
-/* ── Scroll indicator animation ────────────────────────────────────────────── */
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
+audio {
+  width: 100%;
+  height: 40px;
 }
 
-.scroll-indicator {
-  animation: bounce 2s infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

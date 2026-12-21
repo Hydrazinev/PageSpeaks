@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Instrument_Serif, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const serif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const sans = Hanken_Grotesk({
+  variable: "--font-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
 });
 
 const SITE_URL = "https://pagespeaks.vercel.app";
-const TITLE = "PageSpeaks — AI Text to Speech in Osho & Morgan Freeman's Voice";
+const TITLE = "PageSpeaks — AI Text to Speech in the Voices of Osho, Morgan Freeman & Joe Rogan";
 const DESCRIPTION =
-  "PageSpeaks (Page Speaks) is a free AI text-to-speech app: paste any text and hear it read aloud in fine-tuned AI voices of Osho and Morgan Freeman. Built with F5-TTS on a serverless GPU.";
+  "PageSpeaks (Page Speaks) is a free AI text-to-speech app: paste any text and hear it read aloud in fine-tuned AI voices of Osho, Morgan Freeman and Joe Rogan. Built with F5-TTS on a serverless GPU.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -32,6 +33,8 @@ export const metadata: Metadata = {
     "Osho AI voice",
     "Morgan Freeman voice",
     "Morgan Freeman AI voice",
+    "Joe Rogan voice",
+    "Joe Rogan AI voice",
     "voice clone",
     "F5-TTS",
   ],
@@ -76,8 +79,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body data-voice="osho">
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

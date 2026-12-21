@@ -6,6 +6,16 @@
 [![Model](https://img.shields.io/badge/Model-HuggingFace-orange?style=for-the-badge&logo=huggingface)](https://huggingface.co/Hydrazinenv/osho-tts-model)
 [![GPU](https://img.shields.io/badge/Inference-Modal%20T4%20GPU-purple?style=for-the-badge)](https://modal.com)
 
+## Voices
+
+| Voice | Training data | Model |
+| ----- | ------------- | ----- |
+| **Osho** | 19 h of lectures · 6,676 clips | [Hydrazinenv/osho-tts-model](https://huggingface.co/Hydrazinenv/osho-tts-model) |
+| **Morgan Freeman** | 5.5 h of narration · 1,573 clips | [Hydrazinenv/morgan-tts-model](https://huggingface.co/Hydrazinenv/morgan-tts-model) |
+| **Joe Rogan** | 18.7 h from 18 podcast episodes · 6,951 clips | [Hydrazinenv/rogan-tts-model](https://huggingface.co/Hydrazinenv/rogan-tts-model) |
+
+All three serve 1.35 GB EMA-only checkpoints (stripped from 5.4 GB training checkpoints, identical audio) and share one Modal T4 GPU, loading on first request.
+
 ---
 
 ## The Problem
@@ -86,6 +96,10 @@ Raw lecture recordings had background noise, applause, and inconsistent silence.
 
 This produced 6,676 clean clips averaging ~10 seconds each.
 
+### Isolating one voice from a podcast (Joe Rogan)
+
+A podcast has two speakers talking over each other. `find_host_ref.py` builds a voice fingerprint (resemblyzer embedding) from what stays the same across episodes with *different* guests: the host. Every clip is then scored against it, and only clips above a strict 0.82 cosine similarity are kept, which dropped guests even when they sounded similar. 18 episodes (50 h raw) became 6,951 clips (18.7 h) of Joe alone.
+
 ### Why Modal for inference?
 
 Serverless GPU means zero idle cost. Each voice's checkpoint downloads from Hugging Face Hub on first run and is cached in a Modal Volume — subsequent cold starts take ~30s instead of ~3min. Multiple models fit on a single T4 GPU.
@@ -119,6 +133,8 @@ Each chunk's audio blob is kept in memory during playback. When the session fini
 ```
 ├── voice-training/
 │   ├── 1_prepare_audio.py     # segment, denoise, transcribe 15h of MP3s
+│   ├── 1_prepare_voice.py     # same pipeline for any speaker, parallel, with speaker filter
+│   ├── find_host_ref.py       # find a podcast host's voice across episodes
 │   └── 3_prepare_new.py       # incrementally add new recordings
 │
 ├── f5-training/
@@ -127,6 +143,7 @@ Each chunk's audio blob is kept in memory during playback. When the session fini
 │
 ├── tts-service/
 │   ├── modal_app.py           # serverless GPU inference (production)
+│   ├── strip_checkpoint.py    # 5.4 GB training checkpoint -> 1.35 GB EMA-only
 │   └── main.py                # local FastAPI server (development)
 │
 └── web/
