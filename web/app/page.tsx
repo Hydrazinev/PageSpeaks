@@ -115,8 +115,8 @@ const VOICES: Record<
   rogan: {
     name: "Joe Rogan",
     photo: "/speakers/rogan.jpg",
-    photoAlt: "Joe Rogan performing stand-up with a microphone",
-    credit: "Photo: Rebecca Lai (CC BY 2.0)",
+    photoAlt: "Joe Rogan smiling, in a black shirt, 2026",
+    credit: "Photo: The White House, 2026 (public domain), cropped",
     caption: "Fine-tuned on 18.7 hours of podcast conversation",
     placeholder: "Paste a rant, a story, or a wild theory…",
     sample:
