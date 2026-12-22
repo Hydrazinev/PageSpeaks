@@ -1,0 +1,26 @@
+[
+ {
+  "text": "Was it proposed like up to a certain amount of income? What was proposed? I'm interested. Because when I read that, I was like, that is scary. Because what if you're like.",
+  "audio": "dataset/rogan/wavs/rogan_30340.wav",
+  "duration": 8.672,
+  "voice_match": 0.9159
+ },
+ {
+  "text": "Here's one thing that happens too. When someone's killing it, when someone's doing something really quick, some great athlete or some great sports figure is doing something great, it makes you realize, oh my God, this is a better man than me.",
+  "audio": "dataset/rogan/wavs/rogan_30163.wav",
+  "duration": 11.811,
+  "voice_match": 0.9125
+ },
+ {
+  "text": "My friend, his brother, was working on one of the COVID task force, whatever it was, in Los Angeles. And they had made a decision to close outdoor dining.",
+  "audio": "dataset/rogan/wavs/rogan_30124.wav",
+  "duration": 10.616,
+  "voice_match": 0.9112
+ },
+ {
+  "text": "I got a cell phone early on. I had one in 1988, and it was huge because my friend Bill Blumenwright, shout out to Bill, who was a comedy club owner.",
+  "audio": "dataset/rogan/wavs/rogan_30106.wav",
+  "duration": 9.039,
+  "voice_match": 0.9072
+ }
+]

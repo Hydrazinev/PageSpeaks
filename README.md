@@ -12,9 +12,9 @@
 | ----- | ------------- | ----- |
 | **Osho** | 19 h of lectures · 6,676 clips | [Hydrazinenv/osho-tts-model](https://huggingface.co/Hydrazinenv/osho-tts-model) |
 | **Morgan Freeman** | 5.5 h of narration · 1,573 clips | [Hydrazinenv/morgan-tts-model](https://huggingface.co/Hydrazinenv/morgan-tts-model) |
-| **Joe Rogan** | 18.7 h from 18 podcast episodes · 6,951 clips | [Hydrazinenv/rogan-tts-model](https://huggingface.co/Hydrazinenv/rogan-tts-model) |
+| **Joe Rogan** | 13.3 h from 18 podcast episodes · 5,147 clips | VoxCPM2 + our LoRA (step 500), served from a Modal Volume |
 
-All three serve 1.35 GB EMA-only checkpoints (stripped from 5.4 GB training checkpoints, identical audio) and share one Modal T4 GPU, loading on first request.
+Osho and Morgan serve 1.35 GB EMA-only F5-TTS checkpoints (stripped from 5.4 GB training checkpoints, identical audio) and share one Modal T4 GPU, loading on first request. Joe Rogan runs on VoxCPM2 (2.3B) with a LoRA we fine-tuned, in its own Modal L4 container; if it fails, the server falls back to his earlier F5-TTS model.
 
 ---
 
@@ -99,6 +99,19 @@ This produced 6,676 clean clips averaging ~10 seconds each.
 ### Isolating one voice from a podcast (Joe Rogan)
 
 A podcast has two speakers talking over each other. `find_host_ref.py` builds a voice fingerprint (resemblyzer embedding) from what stays the same across episodes with *different* guests: the host. Every clip is then scored against it, and only clips above a strict 0.82 cosine similarity are kept, which dropped guests even when they sounded similar. 18 episodes (50 h raw) became 6,951 clips (18.7 h) of Joe alone.
+
+### A stronger base model for Joe (VoxCPM2 + LoRA)
+
+Untrained zero-shot models (OmniVoice, VoxCPM2, Qwen3-TTS) matched Joe's voice better than our fine-tuned F5-TTS, so we fine-tuned VoxCPM2 with LoRA (r=32, attention layers of the language model and diffusion transformer) on the data re-cleaned with an ECAPA speaker check: 5,147 clips, 13.3 h. Every checkpoint was scored on held-out sentences that real Joe said, with two independent voice-match metrics (ECAPA, Resemblyzer) plus Whisper word errors:
+
+| System (same words as real Joe) | ECAPA match | Word errors |
+| --- | --- | --- |
+| Real Joe | 0.912 | – |
+| OmniVoice, untrained (benchmark) | 0.901 | 0% |
+| **VoxCPM2 + our LoRA, step 500** | **0.865–0.880** | **1.9%** |
+| Previous F5-TTS model | 0.842 | 2.7% |
+
+Training longer made the voice drift (step 1,991: 0.774), so the model stops at step 500. The sample clip it hears was chosen by generating the same sentences with 19 candidate clips and keeping the best. Output is slowed to 0.86× to match Joe's natural pace (VoxCPM2 speaks ~4.1 words/s; Joe ~3.45). OmniVoice is still ahead on voice match; it is kept only as a benchmark.
 
 ### Why Modal for inference?
 

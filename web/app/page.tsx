@@ -11,7 +11,7 @@ const TTS_URL = process.env.NEXT_PUBLIC_TTS_URL ?? "http://localhost:8000";
 type Voice = "osho" | "morgan" | "rogan";
 type Status = "idle" | "loading" | "playing" | "paused" | "done" | "error";
 
-const SPEED_DEFAULTS: Record<Voice, number> = { osho: 1.0, morgan: 0.8, rogan: 1.15 };
+const SPEED_DEFAULTS: Record<Voice, number> = { osho: 1.0, morgan: 0.8, rogan: 1.0 };
 
 const VOICE_OPTIONS: { id: Voice | "rogan"; label: string; soon?: boolean }[] =
   [
@@ -117,7 +117,7 @@ const VOICES: Record<
     photo: "/speakers/rogan.jpg",
     photoAlt: "Joe Rogan smiling, in a black shirt, 2026",
     credit: "Photo: The White House, 2026 (public domain), cropped",
-    caption: "Fine-tuned on 18.7 hours of podcast conversation",
+    caption: "Fine-tuned on 13 hours of podcast conversation",
     placeholder: "Paste a rant, a story, or a wild theory…",
     sample:
       "You have the least charitable position on everyone who is opposite of you or in conflict with you. And there is no redemption.",
@@ -126,19 +126,19 @@ const VOICES: Record<
     aboutBio:
       "Joe Rogan is a comedian, UFC commentator and host of The Joe Rogan Experience, one of the most listened-to podcasts in the world. His long-form conversations, often three hours or more, cover science, comedy, fighting, psychedelics and whatever comes up along the way.",
     howItWorks:
-      "F5-TTS was fine-tuned on 18.7 hours of Joe Rogan's speech, cut from 18 podcast episodes. Speaker verification separated his voice from his guests', so the model learned only him. It shares a serverless GPU with the other voices and streams audio part by part.",
+      "VoxCPM2, a 2.3-billion-parameter voice model, was fine-tuned with LoRA on 13 hours of Joe Rogan's speech from 18 podcast episodes. Speaker verification separated his voice from his guests', so the model learned only him. It runs on its own serverless GPU and streams audio part by part.",
     steps: [
       {
         title: "Finding one voice in a conversation",
         body: "A podcast is two people talking over each other. A voice fingerprint built from what stays the same across episodes with different guests picked out Joe's voice, and a strict similarity cutoff dropped every clip where a guest was speaking.",
       },
       {
-        title: "18.7 hours of conversation",
-        body: "Eighteen full episodes became 6,951 clips, each denoised and transcribed with Whisper. Fine-tuning on a Colab A100 took about 40 minutes.",
+        title: "Picking the best checkpoint",
+        body: "Eighteen episodes became 5,147 clean clips. LoRA fine-tuning ran on a Colab A100, and every checkpoint was scored on sentences held out from training. Training longer made the voice drift, so the model stops at step 500, about 15 minutes in.",
       },
       {
-        title: "One GPU for every voice",
-        body: "Like the other voices, the model is trimmed to its inference weights, 1.35 GB instead of 5.4 GB, so it shares the same Modal T4 GPU. It loads on its first request and stays cached.",
+        title: "Choosing the sample clip",
+        body: "The model hears a short clip of Joe each time it speaks. Nineteen candidate clips were each used to generate the same sentences, and the clip whose output measured closest to the real Joe won. Speech is then slowed slightly to match his natural pace.",
       },
     ],
     quotes: [

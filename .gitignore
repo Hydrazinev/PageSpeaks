@@ -41,3 +41,5 @@ cookies.txt
 .DS_Store
 .claude/
 CLAUDE.md
+eval-runs/
+voice-training/.venv-eval/
