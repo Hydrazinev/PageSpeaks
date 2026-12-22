@@ -49,6 +49,9 @@ ROGAN_VOX = {
     "ref_text": "hunting your property. The death threats that she got were so terrifying that she abandoned the whole thing. And I don't know what happened to her alpaca farm or what they wound up doing.",
     "timesteps": 32,
     "tempo": 0.86,  # VoxCPM2 talks ~4.1 words/s; real Joe ~3.45
+    # Treble cut: raw output had ~3x real Joe's energy above 8 kHz (heard as an "electric" edge).
+    # This brings it to real-Joe level (0.84% vs 1.01%) with no loss in voice match.
+    "eq": "highshelf=f=6500:g=-7,lowpass=f=11000",
     "max_chars": 250,
 }
 VOXCPM_COMMIT = "300e4260b509066151d623dc9c0aa922cf82232b"
@@ -150,10 +153,9 @@ class RoganVox:
         buf = io.BytesIO()
         sf.write(buf, wav, samplerate=self.sr, format="WAV")
         tempo = min(2.0, max(0.5, cfg["tempo"] * speed))
-        if abs(tempo - 1.0) < 0.01:
-            return buf.getvalue()
+        filters = f"atempo={tempo:.3f},{cfg['eq']}" if abs(tempo - 1.0) >= 0.01 else cfg["eq"]
         out = subprocess.run(
-            ["ffmpeg", "-v", "error", "-i", "pipe:0", "-filter:a", f"atempo={tempo:.3f}", "-f", "wav", "pipe:1"],
+            ["ffmpeg", "-v", "error", "-i", "pipe:0", "-filter:a", filters, "-f", "wav", "pipe:1"],
             input=buf.getvalue(), capture_output=True, check=True,
         )
         return out.stdout
