@@ -24,17 +24,21 @@ SPEAKERS = {
     "morgan": {
         "repo": "Hydrazinenv/morgan-tts-model",
         "model_file": "model_infer.pt",  # EMA-only, 1.35GB (see strip_checkpoint.py)
-        "ref_audio": "ref_morgan_short.wav",
-        "ref_text": "How did the universe begin? We've all heard of the Big Bang, but how do we really know that's the way it was? I mean, after all, nobody was around to see it happen.",
+        # Livelier clip (Dec 22 2026): more pitch movement (18.5 vs 16.3 st) and closer to Morgan (0.869 vs 0.852).
+        # Previous: ref_morgan_short.wav, "How did the universe begin? ..."
+        "ref_audio": "ref_morgan_lively.wav",
+        "ref_text": "Not bad. Not bad. Not bad. It's a blending of us and them that has worked for the Emperor for centuries.",
         "nfe_step": 48,
     },
     "rogan": {
         "repo": "Hydrazinenv/rogan-tts-model",
         "model_file": "model_infer.pt",  # EMA-only, 1.35GB (stripped in rogan_train.ipynb)
-        "ref_audio": "ref_rogan.wav",
+        # Livelier clip + default guidance (Dec 22 2026): less robotic (pitch movement 10.4 vs 8.3 st) and
+        # closer to Joe (0.898 vs 0.887). Previous: ref_rogan.wav ("You have the least charitable ..."), cfg 2.5.
+        "ref_audio": "ref_rogan_lively.wav",
         "nfe_step": 48,  # 64 scored best locally (0.959 vs 0.953 ASR confidence); 48 keeps T4 latency down
-        "cfg_strength": 2.5,
-        "ref_text": "You have the least charitable position on everyone who is opposite of you or in conflict with you. And there is no redemption.",
+        "cfg_strength": 2.0,
+        "ref_text": "If you leave, everybody's allowed to kill you. I mean, no crimes, no punishment. And if you give people like a law where you say, you're allowed to kill this person now, like, oh, great.",
     },
 }
 
